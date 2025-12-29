@@ -1,0 +1,5 @@
+Permanent/
+Permanent-remote/
+backups/
+*.log
+.env
