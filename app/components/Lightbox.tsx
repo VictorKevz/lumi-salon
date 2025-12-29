@@ -4,7 +4,7 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { LightboxProps } from "../types/gallery";
 import { SliderVariants } from "@/app/variants";
-import { Add, ArrowBackIos, ArrowForwardIos } from "@mui/icons-material";
+import { ArrowBackIos, ArrowForwardIos } from "@mui/icons-material";
 
 export const Lightbox: React.FC<LightboxProps> = ({
   images,
