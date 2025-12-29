@@ -82,7 +82,6 @@ export const ContactForm = ({ messages }: ContactFormProps) => {
 
   const nameFields = formFields.filter((f) => f.group === "name");
   const contactFields = formFields.filter((f) => f.group === "contact");
-  const messageField = undefined;
 
   const validateField = (
     name: keyof typeof formData,
