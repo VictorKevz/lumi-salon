@@ -23,6 +23,7 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.ico" },
   robots: { index: true, follow: true },
 
+  metadataBase: new URL("https://lumi-salon.vercel.app"),
   openGraph: {
     type: "website",
     locale: "uk_UA",

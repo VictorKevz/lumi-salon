@@ -7,8 +7,18 @@ interface FormFieldProps {
   field: FormFieldType;
   value: string;
   error?: string;
-  onChange: (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
-  onBlur?: (e: FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
+  onChange: (
+    e:
+      | ChangeEvent<HTMLInputElement>
+      | ChangeEvent<HTMLTextAreaElement>
+      | ChangeEvent<HTMLSelectElement>
+  ) => void;
+  onBlur?: (
+    e:
+      | FocusEvent<HTMLInputElement>
+      | FocusEvent<HTMLTextAreaElement>
+      | FocusEvent<HTMLSelectElement>
+  ) => void;
 }
 
 export const FormField = ({
