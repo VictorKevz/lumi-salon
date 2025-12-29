@@ -16,16 +16,12 @@ interface ContactFormProps {
 
 export const ContactForm = ({ messages }: ContactFormProps) => {
   const [formData, setFormData] = useState<
-    Pick<
-      ContactFormData,
-      "firstName" | "lastName" | "phone" | "email" | "message"
-    >
+    Pick<ContactFormData, "firstName" | "lastName" | "phone" | "zone">
   >({
     firstName: "",
     lastName: "",
     phone: "",
-    email: "",
-    message: "",
+    zone: "",
   });
 
   const [errors, setErrors] = useState<FormErrors>({});
@@ -71,32 +67,24 @@ export const ContactForm = ({ messages }: ContactFormProps) => {
       },
     },
     {
-      name: "email",
-      label: messages["contact.form.email.label"],
-      placeholder: messages["contact.form.email.placeholder"],
-      type: "email",
+      name: "zone",
+      label: messages["contact.form.services.label"],
+      placeholder: messages["contact.form.services.placeholder"],
+      type: "select",
       required: true,
       group: "contact",
-      validation: {
-        pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-      },
+      options: [
+        { value: "brows", label: "Перманент брів" },
+        { value: "lips", label: "Перманент губ" },
+        { value: "eyeliner", label: "Перманент стрілок" },
+      ],
     },
-    {
-      name: "message",
-      label: messages["contact.form.message.label"],
-      placeholder: messages["contact.form.message.placeholder"],
-      type: "textarea",
-      required: true,
-      validation: {
-        minLength: 10,
-        maxLength: 500,
-      },
-    },
+    // email and message removed per request
   ];
 
   const nameFields = formFields.filter((f) => f.group === "name");
   const contactFields = formFields.filter((f) => f.group === "contact");
-  const messageField = formFields.find((f) => f.name === "message");
+  const messageField = undefined;
 
   const validateField = (
     name: keyof typeof formData,
@@ -163,8 +151,7 @@ export const ContactForm = ({ messages }: ContactFormProps) => {
       firstName: "",
       lastName: "",
       phone: "",
-      email: "",
-      message: "",
+      zone: "",
     });
     setErrors({});
     setSubmitStatus("idle");
@@ -192,8 +179,7 @@ export const ContactForm = ({ messages }: ContactFormProps) => {
         firstName: "",
         lastName: "",
         phone: "",
-        email: "",
-        message: "",
+        zone: "",
       });
       setErrors({});
     } catch (error) {
@@ -239,16 +225,7 @@ export const ContactForm = ({ messages }: ContactFormProps) => {
           ))}
         </div>
 
-        {/* Message Field */}
-        {messageField && (
-          <FormField
-            field={messageField}
-            value={formData.message}
-            error={errors.message}
-            onChange={handleChange}
-            onBlur={handleBlur}
-          />
-        )}
+        {/* message field removed */}
 
         {/* Submit Button */}
         <div className="w-full grid md:grid-cols-2 gap-4">

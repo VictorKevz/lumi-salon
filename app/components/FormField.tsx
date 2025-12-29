@@ -56,24 +56,45 @@ export const FormField = ({
           aria-invalid={error ? "true" : "false"}
           aria-describedby={error ? `${field.name}-error` : undefined}
         />
-      ) : (
-        <input
-          type={field.type}
-          id={field.name}
-          name={field.name}
-          value={value}
-          onChange={onChange}
-          onBlur={onBlur}
-          placeholder={field.placeholder}
-          required={field.required}
-          minLength={field.validation?.minLength}
-          maxLength={field.validation?.maxLength}
-          pattern={field.validation?.pattern?.source}
-          className={inputClasses}
-          aria-invalid={error ? "true" : "false"}
-          aria-describedby={error ? `${field.name}-error` : undefined}
-        />
-      )}
+          ) : field.type === "select" ? (
+            <select
+              id={field.name}
+              name={field.name}
+              value={value}
+              onChange={onChange}
+              onBlur={onBlur}
+              required={field.required}
+              className={inputClasses}
+              aria-invalid={error ? "true" : "false"}
+              aria-describedby={error ? `${field.name}-error` : undefined}
+            >
+              <option value="" disabled>
+                {field.placeholder}
+              </option>
+              {field.options?.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+          ) : (
+            <input
+              type={field.type}
+              id={field.name}
+              name={field.name}
+              value={value}
+              onChange={onChange}
+              onBlur={onBlur}
+              placeholder={field.placeholder}
+              required={field.required}
+              minLength={field.validation?.minLength}
+              maxLength={field.validation?.maxLength}
+              pattern={field.validation?.pattern?.source}
+              className={inputClasses}
+              aria-invalid={error ? "true" : "false"}
+              aria-describedby={error ? `${field.name}-error` : undefined}
+            />
+          )}
 
       {error && (
         <p

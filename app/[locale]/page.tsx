@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import en from "../../messages/en.json";
-import fi from "../../messages/fi.json";
+import ua from "../../messages/ua.json";
 import dynamic from "next/dynamic";
 import { Messages } from "@/lib/header";
 
@@ -14,8 +14,10 @@ function isPromise<T>(value: T | Promise<T>): value is Promise<T> {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const resolvedParams = isPromise(params) ? await params : params;
-  const locale = resolvedParams.locale || "fi";
-  const t = locale === "fi" ? fi : en;
+  const locale = resolvedParams.locale || "ua";
+  let t: Messages;
+  if (locale === "ua") t = ua as Messages;
+  else t = en as Messages;
   return {
     title: `${t["hero.title"]} | Lumi Salon`,
     description: t["hero.subtitle"],
@@ -41,8 +43,9 @@ const HomeClient = dynamic(() => import("./HomeClient"), {
 
 export default async function Page({ params }: Params) {
   const resolvedParams = isPromise(params) ? await params : params;
-  const locale = resolvedParams?.locale || "fi";
-  const messages: Messages =
-    locale === "fi" ? (fi as Messages) : (en as Messages);
+  const locale = resolvedParams?.locale || "ua";
+  let messages: Messages;
+  if (locale === "ua") messages = ua as Messages;
+  else messages = en as Messages;
   return <HomeClient messages={messages} />;
 }

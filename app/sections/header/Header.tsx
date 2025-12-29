@@ -5,7 +5,6 @@ import React, { useCallback, useState } from "react";
 import { getContacts, getNavLinks, iconMap, SectionProps } from "@/lib/header";
 import { MobileMenu } from "./MobileMenu";
 import { SocialsList } from "@/app/components/SocialsList";
-import { LanguageSwitcher } from "@/app/components/LanguageSwitcher";
 import { Logo } from "@/app/components/Logo";
 import { motion, AnimatePresence } from "framer-motion";
 import { SlideInVariants } from "@/app/variants";
@@ -117,7 +116,7 @@ export const Navbar = ({ messages }: SectionProps) => {
         >
           <Call fontSize="small" /> {messages["header.cta.call"]}
         </Link>
-        <LanguageSwitcher messages={messages} />
+        {/* Language selector removed — site is Ukrainian-only */}
       </div>
       <AnimatePresence mode="wait">
         {isOpen && (

@@ -10,8 +10,8 @@ export default function LocaleLayout({
       <Head>
         <link
           rel="alternate"
-          href="https://lumi-salon.vercel.app/fi"
-          hrefLang="fi"
+          href="https://lumi-salon.vercel.app/ua"
+          hrefLang="ua"
         />
         <link
           rel="alternate"
@@ -20,7 +20,7 @@ export default function LocaleLayout({
         />
         <link
           rel="alternate"
-          href="https://lumi-salon.vercel.app/fi"
+          href="https://lumi-salon.vercel.app/ua"
           hrefLang="x-default"
         />
       </Head>

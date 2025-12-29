@@ -22,7 +22,7 @@ export interface FormField {
   name: string;
   label: string;
   placeholder: string;
-  type: "text" | "email" | "tel" | "textarea";
+  type: "text" | "email" | "tel" | "textarea" | "select";
   required: boolean;
   validation?: {
     pattern?: RegExp;
@@ -30,6 +30,7 @@ export interface FormField {
     maxLength?: number;
     errorMessage?: string;
   };
+  options?: { value: string; label: string }[];
 }
 
 // Service selection types
@@ -52,18 +53,16 @@ export interface ContactFormData {
   firstName: string;
   lastName: string;
   phone: string;
-  email: string;
-  selectedServices: string[];
-  message: string;
+  zone: string;
+  
 }
 
 export interface FormErrors {
   firstName?: string;
   lastName?: string;
   phone?: string;
-  email?: string;
-  selectedServices?: string;
-  message?: string;
+  zone?: string;
+  
 }
 
 export interface ContactFormProps {

@@ -25,9 +25,9 @@ export const metadata: Metadata = {
 
   openGraph: {
     type: "website",
-    locale: "fi_FI",
+    locale: "uk_UA",
     alternateLocale: ["en_US"],
-    url: "https://lumi-salon.vercel.app/fi",
+    url: "https://lumi-salon.vercel.app/ua",
     siteName: "Lumi Salon",
     title: "Lumi Salon - Professional Hair Salon in Oulu",
     description:
@@ -50,7 +50,7 @@ interface RootLayoutProps {
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html
-      lang="fi"
+      lang="ua"
       suppressHydrationWarning
       className={`${titillium.variable} ${josefin.variable}`}
     >
