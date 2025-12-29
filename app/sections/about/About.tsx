@@ -3,7 +3,6 @@ import { Stats } from "@/app/components/Stats";
 import { getAboutStats, getAboutValues } from "@/lib/about";
 import { SectionProps } from "@/lib/header";
 import { motion } from "framer-motion";
-import Image from "next/image";
 import React from "react";
 export const About = ({ messages }: SectionProps) => {
   const aboutValuesData = getAboutValues(messages);

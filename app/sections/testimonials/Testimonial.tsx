@@ -9,8 +9,7 @@ import { useState } from "react";
 import {
   ArrowBackIos,
   ArrowForwardIos,
-  Reviews,
-  Star,
+  
 } from "@mui/icons-material";
 import { SliderVariants } from "@/app/variants";
 
